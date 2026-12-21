@@ -5,6 +5,10 @@ const detailOverlay = document.getElementById("detail");
 const detailContent = document.getElementById("detail-content");
 const closeDetailBtn = document.getElementById("close-detail");
 const surpriseBtn = document.getElementById("surprise");
+const startQuizBtn = document.getElementById("start-quiz");
+const quizOverlay = document.getElementById("quiz");
+const quizContent = document.getElementById("quiz-content");
+const closeQuizBtn = document.getElementById("close-quiz");
 
 function cardHtml(d) {
   return `
@@ -77,6 +81,85 @@ document.addEventListener("keydown", e => {
 surpriseBtn.addEventListener("click", () => {
   const pick = DISCIPLINES[Math.floor(Math.random() * DISCIPLINES.length)];
   openDetail(pick.id);
+});
+
+let quizStep = 0;
+let quizScores = {};
+
+function startQuiz() {
+  quizStep = 0;
+  quizScores = {};
+  DISCIPLINES.forEach(d => { quizScores[d.id] = 0; });
+  quizOverlay.hidden = false;
+  renderQuizStep();
+}
+
+function renderQuizStep() {
+  if (quizStep >= QUIZ.length) {
+    renderQuizResult();
+    return;
+  }
+
+  const q = QUIZ[quizStep];
+  quizContent.innerHTML = `
+    <p class="quiz-progress">Question ${quizStep + 1} of ${QUIZ.length}</p>
+    <h2>${q.question}</h2>
+    <div class="quiz-options">
+      ${q.options.map((opt, i) => `<button class="quiz-option" data-index="${i}">${opt.text}</button>`).join("")}
+    </div>
+  `;
+
+  quizContent.querySelectorAll(".quiz-option").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const opt = q.options[Number(btn.dataset.index)];
+      Object.entries(opt.scores).forEach(([id, points]) => {
+        quizScores[id] = (quizScores[id] || 0) + points;
+      });
+      quizStep += 1;
+      renderQuizStep();
+    });
+  });
+}
+
+function renderQuizResult() {
+  const topScore = Math.max(...Object.values(quizScores));
+  const topIds = Object.keys(quizScores).filter(id => quizScores[id] === topScore);
+  const matches = topIds.map(id => DISCIPLINES.find(d => d.id === id)).slice(0, 2);
+
+  quizContent.innerHTML = `
+    <p class="quiz-progress">Your match</p>
+    ${matches.map(d => `
+      <div class="quiz-match">
+        <div class="detail-icon">${d.icon}</div>
+        <h2>${d.name}</h2>
+        <p>${d.blurb}</p>
+        <button class="quiz-view" data-id="${d.id}">View details</button>
+      </div>
+    `).join("")}
+    <button id="retake-quiz">Retake quiz</button>
+  `;
+
+  quizContent.querySelectorAll(".quiz-view").forEach(btn => {
+    btn.addEventListener("click", () => {
+      quizOverlay.hidden = true;
+      openDetail(btn.dataset.id);
+    });
+  });
+
+  document.getElementById("retake-quiz").addEventListener("click", startQuiz);
+}
+
+function closeQuiz() {
+  quizOverlay.hidden = true;
+}
+
+startQuizBtn.addEventListener("click", startQuiz);
+closeQuizBtn.addEventListener("click", closeQuiz);
+quizOverlay.addEventListener("click", e => {
+  if (e.target === quizOverlay) closeQuiz();
+});
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape" && !quizOverlay.hidden) closeQuiz();
 });
 
 renderGrid(DISCIPLINES);

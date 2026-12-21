@@ -82,6 +82,82 @@ main {
   background: var(--accent-dark);
 }
 
+#start-quiz {
+  padding: 0.6rem 1.1rem;
+  border: 1px solid var(--accent);
+  border-radius: var(--radius);
+  background: #fff;
+  color: var(--accent);
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+#start-quiz:hover {
+  background: var(--tag-bg);
+}
+
+.quiz-progress {
+  margin: 0 0 0.3rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.quiz-options {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin-top: 1rem;
+}
+
+.quiz-option {
+  text-align: left;
+  padding: 0.7rem 1rem;
+  border: 1px solid #ddd;
+  border-radius: var(--radius);
+  background: #fff;
+  font-size: 0.98rem;
+  cursor: pointer;
+}
+
+.quiz-option:hover {
+  border-color: var(--accent);
+  background: var(--tag-bg);
+}
+
+.quiz-match {
+  border-bottom: 1px solid #eee;
+  padding-bottom: 1rem;
+  margin-bottom: 1rem;
+}
+
+.quiz-view {
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: var(--radius);
+  background: var(--accent);
+  color: #fff;
+  cursor: pointer;
+}
+
+.quiz-view:hover {
+  background: var(--accent-dark);
+}
+
+#retake-quiz {
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--accent);
+  border-radius: var(--radius);
+  background: #fff;
+  color: var(--accent);
+  cursor: pointer;
+}
+
+#retake-quiz:hover {
+  background: var(--tag-bg);
+}
+
 .empty-state {
   text-align: center;
   color: var(--muted);
