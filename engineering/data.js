@@ -90,3 +90,60 @@ const DISCIPLINES = [
     fact: "Graphene, a material one atom thick, is roughly 200 times stronger than steel by weight."
   }
 ];
+
+const QUIZ = [
+  {
+    question: "What's your ideal work setting?",
+    options: [
+      { text: "A workshop, building and fixing physical machines", scores: { mechanical: 2, industrial: 1 } },
+      { text: "A desk, designing circuits and electronics", scores: { electrical: 2 } },
+      { text: "Outdoors, at construction or infrastructure sites", scores: { civil: 2, environmental: 1 } },
+      { text: "In front of a screen, writing code", scores: { software: 2 } }
+    ]
+  },
+  {
+    question: "Which subject do you enjoy most?",
+    options: [
+      { text: "Physics and mechanics", scores: { mechanical: 2, aerospace: 1 } },
+      { text: "Chemistry", scores: { chemical: 2, materials: 1 } },
+      { text: "Biology", scores: { biomedical: 2, environmental: 1 } },
+      { text: "Math and logic puzzles", scores: { software: 2, industrial: 1 } }
+    ]
+  },
+  {
+    question: "What kind of impact do you want to have?",
+    options: [
+      { text: "Build things that fly or go to space", scores: { aerospace: 2 } },
+      { text: "Keep people and the planet safe and healthy", scores: { environmental: 2, biomedical: 1 } },
+      { text: "Create products people use every day", scores: { industrial: 2, mechanical: 1 } },
+      { text: "Build apps and systems that scale to millions", scores: { software: 2 } }
+    ]
+  },
+  {
+    question: "Pick a project that excites you.",
+    options: [
+      { text: "Designing a prosthetic limb", scores: { biomedical: 2 } },
+      { text: "Building a bridge", scores: { civil: 2 } },
+      { text: "Developing a new battery material", scores: { materials: 2, chemical: 1 } },
+      { text: "Automating a factory production line", scores: { industrial: 2, mechanical: 1 } }
+    ]
+  },
+  {
+    question: "How do you like to work?",
+    options: [
+      { text: "Hands-on, in a lab or workshop", scores: { chemical: 1, materials: 1, mechanical: 1 } },
+      { text: "Hands-on, outdoors", scores: { civil: 2, environmental: 1 } },
+      { text: "Screen-based, mostly indoors", scores: { software: 2, electrical: 1 } },
+      { text: "A mix of lab work and computer work", scores: { biomedical: 1, chemical: 1 } }
+    ]
+  },
+  {
+    question: "Which future excites you most?",
+    options: [
+      { text: "Electric vehicles and renewable power", scores: { electrical: 2, environmental: 1 } },
+      { text: "Space exploration", scores: { aerospace: 2 } },
+      { text: "AI and smart software", scores: { software: 2 } },
+      { text: "Medical breakthroughs", scores: { biomedical: 2 } }
+    ]
+  }
+];

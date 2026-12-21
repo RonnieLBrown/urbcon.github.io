@@ -6,6 +6,13 @@
   <meta name="description" content="Engineering Explorer: browse engineering disciplines, career paths, and fun facts.">
   <title>Engineering Explorer</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>%E2%9A%99%EF%B8%8F</text></svg>">
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <meta name="theme-color" content="#2a6f97">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Engineering">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -20,6 +27,7 @@
     <div class="controls">
       <input id="search" type="text" placeholder="Search disciplines or topics (e.g. bridges, robots, circuits)&hellip;" autocomplete="off">
       <button id="surprise">Surprise me</button>
+      <button id="start-quiz">Find your match</button>
     </div>
 
     <p id="empty-state" class="empty-state" hidden>No disciplines match your search.</p>
@@ -34,11 +42,25 @@
     </div>
   </div>
 
+  <div id="quiz" class="detail-overlay" hidden>
+    <div class="detail-card">
+      <button id="close-quiz" class="close-btn" aria-label="Close">&times;</button>
+      <div id="quiz-content"></div>
+    </div>
+  </div>
+
   <footer class="site-footer">
     <p>Made for anyone curious about engineering.</p>
   </footer>
 
   <script src="data.js"></script>
   <script src="app.js"></script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("sw.js").catch(() => {});
+      });
+    }
+  </script>
 </body>
 </html>
